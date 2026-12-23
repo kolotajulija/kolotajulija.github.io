@@ -16,9 +16,9 @@ export function updateUrl(changes: Record<string, string | null>, hash?: string)
 /** Пока сайт доводит прокрутку до раздела из ссылки, подсветка не трогает адрес. */
 let sectionLocked = false
 
-export function lockSection(ms: number): void {
+export function lockSection(): () => void {
   sectionLocked = true
-  window.setTimeout(() => { sectionLocked = false }, ms)
+  return () => { sectionLocked = false }
 }
 
 export function updateSection(id: string): void {

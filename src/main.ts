@@ -8,7 +8,7 @@ import { renderContacts, renderGallery, renderProcess, renderTestimonials } from
 import { createLightbox } from './modules/lightbox'
 import { initOrder } from './modules/order'
 import { getSlides } from './modules/content'
-import { lockSection, readUrl, updateUrl } from './modules/url'
+import { lockSection, readUrl } from './modules/url'
 
 /** Языки прячутся под одну кнопку: в шапке видно только текущий. */
 let langListeners: AbortController | null = null
@@ -95,18 +95,29 @@ function main(): void {
     const slides = getSlides()
     const index = slides.findIndex((s) => s.work.id === work && s.position === (photo ?? 1))
     if (index >= 0) openLightbox(index)
+  } else if (wanted === '#top') {
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
   } else if (wanted) {
     // разделы собираются скриптом, а снимки подгружаются лениво, поэтому
     // страница дорастает уже после перехода по ссылке: доводим прокрутку,
     // пока раздел не встанет на место
-    const target = document.querySelector<HTMLElement>(wanted)
+    const target = document.getElementById(wanted.slice(1))
     if (target) {
-      lockSection(1600)
+      const unlock = lockSection()
+      const listeners = new AbortController()
+      const timers: number[] = []
+      const finish = () => {
+        timers.forEach((timer) => window.clearTimeout(timer))
+        listeners.abort()
+        unlock()
+      }
       const snap = () => target.scrollIntoView({ behavior: 'instant' as ScrollBehavior, block: 'start' })
       snap()
-      ;[0, 120, 350, 700, 1200, 1500].forEach((ms) => setTimeout(snap, ms))
-      window.addEventListener('load', () => setTimeout(snap, 60), { once: true })
-      setTimeout(() => updateUrl({}, wanted), 1550)
+      ;[120, 350, 700, 1200, 1500].forEach((ms) => timers.push(window.setTimeout(snap, ms)))
+      for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        window.addEventListener(event, finish, { passive: true, signal: listeners.signal })
+      }
+      timers.push(window.setTimeout(finish, 1600))
     }
   }
 
