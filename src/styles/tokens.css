@@ -4,6 +4,7 @@
    --------------------------------------------------------------- */
 
 :root {
+  color-scheme: dark;
   /* Типографика */
   --font-display: 'Cormorant', 'Times New Roman', serif;
   --font-body: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -45,6 +46,7 @@
 
 /* Светлая тема */
 :root[data-theme='light'] {
+  color-scheme: light;
   --c-bg: #F1EDE4;
   --c-bg-alt: #E6E0D2;
   --c-surface: #FBF9F4;
