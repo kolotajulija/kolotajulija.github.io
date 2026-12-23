@@ -20,6 +20,7 @@ html {
 
 body {
   margin: 0;
+  padding-top: var(--header-height, calc(4.9rem + 1px));
   background: var(--c-bg);
   color: var(--c-text);
   font-family: var(--font-body);
@@ -76,11 +77,12 @@ h1, h2, h3 {
 
 /* ---------- Шапка ---------- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--c-bg) 82%, transparent);
-  backdrop-filter: blur(14px);
+  background: var(--c-bg);
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition), background var(--transition);
 }
@@ -270,10 +272,8 @@ h1, h2, h3 {
   z-index: 20;
   margin-bottom: var(--space-l);
   padding-block: var(--space-s);
-  /* полупрозрачно с размытием, как шапка: полоса читается слоем поверх
-     снимка, а не разрывом в нём */
-  background: color-mix(in srgb, var(--c-bg) 82%, transparent);
-  backdrop-filter: blur(14px);
+  /* Непрозрачный фон не мерцает при прокрутке в Safari. */
+  background: var(--c-bg);
   border-bottom: 1px solid var(--c-line);
 }
 .gallery-filters::-webkit-scrollbar { display: none; }
@@ -669,7 +669,7 @@ body.is-locked { overflow: hidden; }
   .nav-toggle { display: flex; }
   .site-nav {
     position: fixed;
-    inset: 4.9rem 0 auto;
+    inset: var(--header-height, calc(4.9rem + 1px)) 0 auto;
     background: var(--c-bg);
     border-bottom: var(--border-thin);
     padding: var(--space-m) 1.25rem var(--space-l);

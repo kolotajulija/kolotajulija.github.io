@@ -24,6 +24,7 @@ export function initNav(): void {
     document.documentElement.style.setProperty('--header-height', `${Math.round(header.offsetHeight)}px`)
   }
   setHeaderHeight()
+  new ResizeObserver(setHeaderHeight).observe(header)
   window.addEventListener('resize', setHeaderHeight)
 
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8)
